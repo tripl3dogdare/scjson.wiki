@@ -10,7 +10,8 @@ These are all the types used by ScJson. Inherited methods are not listed on subc
 
 - `type JsonMap = Map[String, JsonValue[_]]`
   - The underlying type of a JsonObject. Used for written simplicity.
-- `type JsonList = List[JsonValue[_]]
+- `type JsonList = List[JsonValue[_]]`
+  - The underlying type of a JsonArray. Used for written simplicity.
 - `sealed abstract trait JsonValue[T <% JsonValue[_]]`
   - Superclass of all JSON types.
   - Fields:
@@ -44,16 +45,16 @@ These are all the types used by ScJson. Inherited methods are not listed on subc
       - Shortcut for `getTyped[JsonBoolean](key)`.
     - `def getNull(key:K):JsonNull` 
       - Shortcut for `getTyped[JsonNull](key)`.
-    - `def |(key:K):JsonCollection[JsonValue]` 
+    - `def |(key:K):JsonCollection[JsonValue[_]]` 
       - Gets the JSON collection mapped to the given key.
       - Example: `person | "contacts" | 2`
       - Javascript equivalent: `person.contacts[2]`
-    - `def $(key:K):JsonValue` 
+    - `def $(key:K):JsonValue[_]` 
       - Gets the JSON value mapped to the given key.
       - Example: `person | "contacts" | 2 $ "phone"`
       - Javascript equivalent: `person.contacts[2].phone`
-- `case class JsonObject(value:Map[String, JsonValue]) extends JsonCollection[JsonString, Map[String, JsonValue]]`
-- `case class JsonArray(value:List[JsonValue]) extends JsonCollection[JsonInt]`
+- `case class JsonObject(value:JsonMap) extends JsonCollection[JsonString, JsonMap]`
+- `case class JsonArray(value:JsonList) extends JsonCollection[JsonInt, JsonList]`
 - `sealed abstract trait JsonAtom[T] extends JsonValue`
   - Any JSON value that is not a collection.
   - Methods:
@@ -69,7 +70,7 @@ These are all the types used by ScJson. Inherited methods are not listed on subc
 
 These methods are automatically in scope when ScJson is imported.
 
-## `parseJson(from:String):JsonValue`
+## `parseJson(from:String):JsonValue[_]`
 
 Parses a string to JSON.
 
@@ -80,9 +81,9 @@ Parses a string to JSON.
 - Throws:
   - `JsonParseError`
 
-## `obj(pairs:(String, JsonValue)*):JsonObject`
+## `obj(pairs:(String, JsonValue[_])*):JsonObject`
 
-Shorthand method to create a JSON object. Equivalent to `JsonObject(Map[String, JsonValue](...))`.
+Shorthand method to create a JSON object. Equivalent to `JsonObject(Map[String, JsonValue[_]](...))`.
 
 Example: 
 
@@ -95,13 +96,13 @@ obj(
 ```
 
 - Parameters:
-  - `pairs:(String, JsonValue)*` The key/value pairs to convert to JSON.
+  - `pairs:(String, JsonValue[_])*` The key/value pairs to convert to JSON.
 - Returns:
   - `JsonObject` The converted object.
 
 ## `arr(elems:JsonValue*):JsonArray`
 
-Shorthand method to create a JSON array. Equivalent to `JsonArray(List[JsonValue](...))`.
+Shorthand method to create a JSON array. Equivalent to `JsonArray(List[JsonValue[_]](...))`.
 
 Example:
 
@@ -114,7 +115,7 @@ arr(
 ```
 
 - Parameters:
-  - `elems:JsonValue*` The elements of the array to convert to JSON.
+  - `elems:JsonValue[_]*` The elements of the array to convert to JSON.
 - Returns:
   - `JsonArray` The converted array.
 
@@ -126,8 +127,8 @@ All implicit conversion methods used by ScJson take the form `from2to(from:From)
 
 | From Type | implicitly | To Type |
 | :--- | :---: | ---: |
-| Map[String, JsonValue] | `map2json` | JsonObject
-| List[JsonValue]        | `arr2json` | JsonArray
+| JsonMap | `map2json` | JsonObject
+| JsonList       | `arr2json` | JsonArray
 | String                 | `str2json` | JsonString
 | Int                    | `int2json` | JsonInt
 | Float                  | `flt2json` | JsonFloat
@@ -138,8 +139,8 @@ All implicit conversion methods used by ScJson take the form `from2to(from:From)
 
 | From Type | implicitly | To Type |
 | :--- | :---: | ---: |
-| JsonObject  | `json2map` | Map[String, JsonValue]
-| JsonArray   | `json2arr` | List[JsonValue]
+| JsonObject  | `json2map` | JsonObject
+| JsonArray   | `json2arr` | JsonArray
 | JsonString  | `json2str` | String
 | JsonInt     | `json2int` | Int
 | JsonFloat   | `json2flt` | Float
