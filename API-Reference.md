@@ -65,6 +65,7 @@ These are all the types used by ScJson. Inherited methods are not listed on subc
 - `case class JsonFloat(override val value:Float) extends JsonAtom[Float]`
 - `case class JsonBoolean(override val value:Boolean) extends JsonAtom[Boolean]`
 - `case class JsonNull extends JsonAtom[Null]`
+- `case class JsonParseError extends Exception("Error while parsing JSON")`
 
 # DSL Methods
 
