@@ -55,7 +55,7 @@ These are all the types used by ScJson. Inherited methods are not listed on subc
       - Javascript equivalent: `person.contacts[2].phone`
 - `case class JsonObject(value:JsonMap) extends JsonCollection[JsonString, JsonMap]`
 - `case class JsonArray(value:JsonList) extends JsonCollection[JsonInt, JsonList]`
-- `sealed abstract trait JsonAtom[T] extends JsonValue`
+- `sealed abstract trait JsonAtom[T] extends JsonValue[T]`
   - Any JSON value that is not a collection.
   - Methods:
     - `override def toString:String`
