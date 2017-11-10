@@ -2,9 +2,9 @@
 
 You can install ScJson as a project dependency by adding the following to your `build.sbt` file:
 
-```scala
-resolvers += "ScJson releases" at "https://github.com/tripl3dogdare/scjson/raw/master/releases/"
-libraryDependencies += "com.tripl3dogdare" %% "scjson" % "1.0"
+```scala 
+resolvers += "jitpack" at "https://jitpack.io"
+libraryDependencies += "com.github.tripl3dogdare" %% "scjson" % "1.0"
 ```
 
 # Importing
