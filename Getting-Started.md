@@ -1,6 +1,6 @@
 # Installation
 
-You can install ScJson as a project dependency by adding the following to your `build.sbt` file:
+~~You can install ScJson as a project dependency by adding the following to your `build.sbt` file:~~ I'm working on it!
 
 ```scala 
 resolvers += "jitpack" at "https://jitpack.io"
